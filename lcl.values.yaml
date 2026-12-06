@@ -1,0 +1,18 @@
+environment:
+  # "oauth2-proxy": the UI runs no login of its own. It asks oauth2-proxy on this
+  # host (GET /oauth2/auth) for the current access token and keeps it in memory,
+  # through the /oauth2 route of this host (infrastructure/istio). The only other
+  # accepted value is "stub" (development, never in a cluster). Any other value,
+  # "keycloak" included since Phase 8, stops the UI at its login page with a
+  # configuration error.
+  # VITE_SSO_SERVER_URL and VITE_OAUTH_REALM stay: the SSO configuration page
+  # builds an organization's login link from them.
+  VITE_IDENTITY_PROVIDER: "oauth2-proxy"
+  VITE_SSO_SERVER_URL: "https://sso.${CLUSTER_DOMAIN}"
+  VITE_OAUTH_REALM: "users"
+  VITE_API_URL: "https://api.${CLUSTER_DOMAIN}"
+  VITE_OLLAMA_API_URL: "https://api.${CLUSTER_DOMAIN}/ollama"
+
+auth:
+  issuer: "https://sso.${CLUSTER_DOMAIN}/realms/users"
+  jwksUri: "https://sso.${CLUSTER_DOMAIN}/realms/users/protocol/openid-connect/certs"
